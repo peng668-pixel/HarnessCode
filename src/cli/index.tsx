@@ -21,7 +21,7 @@ import { HELIXENT_NAME, HELIXENT_VERSION } from "./version";
 const program = new Command();
 program
   .name(HELIXENT_NAME)
-  .description("Helixent — a blue rabbit that writes code")
+  .description("Harnesscode: a ReAct coding workbench")
   .version(HELIXENT_VERSION, "-v, --version");
 
 registerCommands(program);

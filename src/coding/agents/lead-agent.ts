@@ -3,7 +3,7 @@ import { join } from "path";
 import { Agent } from "@/agent";
 import { createSkillsMiddleware } from "@/agent/skills/skills-middleware";
 import { createTodoSystem } from "@/agent/todos/todos";
-import type { Model, NonSystemMessage, ToolUseContent } from "@/foundation";
+import type { Model, NonSystemMessage, Tool, ToolUseContent } from "@/foundation";
 
 import {
   type ApprovalDecision,
@@ -35,6 +35,8 @@ export async function createCodingAgent({
   askUser,
   askUserQuestion,
   approvalPersistence,
+  extraTools = [],
+  extraToolsRequiringApproval = [],
 }: {
   model: Model;
   cwd?: string;
@@ -44,6 +46,8 @@ export async function createCodingAgent({
   // eslint-disable-next-line no-unused-vars
   askUserQuestion?: (params: AskUserQuestionParameters) => Promise<AskUserQuestionResult>;
   approvalPersistence?: ApprovalPersistence;
+  extraTools?: Tool[];
+  extraToolsRequiringApproval?: string[];
 }) {
   const agentsFile = Bun.file(`${cwd}/AGENTS.md`);
   const messages: NonSystemMessage[] = [];
@@ -68,7 +72,7 @@ export async function createCodingAgent({
     middlewares.push(
       createCodingApprovalMiddleware({
         cwd,
-        requiresApproval: CODING_TOOLS_REQUIRING_APPROVAL,
+        requiresApproval: [...CODING_TOOLS_REQUIRING_APPROVAL, ...extraToolsRequiringApproval],
         askUser,
         approvalPersistence,
       }),
@@ -77,7 +81,7 @@ export async function createCodingAgent({
 
   return new Agent({
     model,
-    prompt: `<agent name="Helixent" role="leading_agent" description="A coding agent">
+    prompt: `<agent name="Harnesscode" role="leading_agent" description="A coding agent">
 Use the given tools and skills to perform parallel/sequential operations and solve the user's problem in the given working directory.
 </agent>
 
@@ -114,6 +118,7 @@ Use the given tools and skills to perform parallel/sequential operations and sol
       applyPatchTool,
       todoTool,
       ...(askUserQuestionTool ? [askUserQuestionTool] : []),
+      ...extraTools,
     ],
     middlewares,
   });

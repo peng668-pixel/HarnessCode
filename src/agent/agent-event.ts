@@ -22,6 +22,8 @@ export interface AgentMessageEvent {
 export interface AgentProgressThinkingEvent {
   type: "progress";
   subtype: "thinking";
+  /** Current streaming assistant snapshot, when the provider exposes one. */
+  message?: AssistantMessage;
 }
 
 /**
@@ -32,6 +34,8 @@ export interface AgentProgressThinkingEvent {
 export interface AgentProgressToolEvent {
   type: "progress";
   subtype: "tool";
+  /** Current streaming assistant snapshot, when the provider exposes one. */
+  message?: AssistantMessage;
   /** Name of the most recent tool_use in the current snapshot. */
   name: string;
   /** Current (possibly partial) input payload of that tool_use. */

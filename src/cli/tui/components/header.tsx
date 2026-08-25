@@ -11,7 +11,7 @@ export function Header() {
       <Logo />
       <Box flexDirection="column">
         <Box columnGap={1}>
-          <Text color={currentTheme.colors.primary}>Helixent</Text>
+          <Text color={currentTheme.colors.primary}>Harnesscode</Text>
           <Text color={currentTheme.colors.dimText}>v{HELIXENT_VERSION}</Text>
         </Box>
         <Box>

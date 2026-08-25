@@ -6,6 +6,7 @@ import z from "zod";
 import { defineTool } from "@/foundation";
 
 import { errorToolResult, okToolResult } from "./tool-result";
+import { ensureAbsolutePath } from "./tool-utils";
 
 const HUNK_HEADER = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@$/;
 
@@ -189,7 +190,8 @@ export const applyPatchTool = defineTool({
       const changedFiles: string[] = [];
 
       for (const file of files) {
-        if (!file.newPath.startsWith("/")) {
+        const absolute = ensureAbsolutePath(file.newPath);
+        if (!absolute.ok) {
           return errorToolResult(`Patch paths must be absolute. Received: ${file.newPath}`, "INVALID_PATCH_PATH", {
             oldPath: file.oldPath,
             newPath: file.newPath,

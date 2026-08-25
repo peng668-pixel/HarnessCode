@@ -23,7 +23,7 @@ function WelcomeScreen({ onContinue, onAbort }: { onContinue: () => void; onAbor
   return (
     <Box flexDirection="column" rowGap={1}>
       <Text bold color="cyan">
-        Welcome to Helixent
+        Welcome to Harnesscode
       </Text>
       <Text>First run setup: choose a model provider, enter your API key, and pick a model name.</Text>
       <Text color={currentTheme.colors.dimText}>Press Enter to continue, or Esc to quit.</Text>

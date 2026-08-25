@@ -52,7 +52,7 @@ export async function validateIntegrity(): Promise<void> {
   try {
     const config = await runFirstRunWizard();
     saveConfig(config);
-    console.info(`\n\nHelixent setup completed. Config saved to: ${getConfigFilePath()}\n\n`);
+    console.info(`\n\nHarnesscode setup completed. Config saved to: ${getConfigFilePath()}\n\n`);
   } catch (err) {
     console.error(err);
     process.exit(1);

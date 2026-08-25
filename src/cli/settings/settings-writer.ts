@@ -19,11 +19,11 @@ export class SettingsWriter {
         if (parsed.success) {
           base = parsed.data as Record<string, unknown>;
         } else if (typeof data === "object" && data !== null && !Array.isArray(data)) {
-          console.warn("[helixent] Merging into settings.local.json with relaxed parse; fixing shape on write.");
+          console.warn("[harnesscode] Merging into settings.local.json with relaxed parse; fixing shape on write.");
           base = data as Record<string, unknown>;
         }
       } catch {
-        console.warn(`[helixent] Could not parse ${path}; overwriting with new permissions.`);
+        console.warn(`[harnesscode] Could not parse ${path}; overwriting with new permissions.`);
         base = {};
       }
     }

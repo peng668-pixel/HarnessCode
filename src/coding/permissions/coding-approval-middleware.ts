@@ -36,7 +36,7 @@ export function createCodingApprovalMiddleware(options: {
         try {
           await persistAllowedTool(options.cwd, toolUse.name);
         } catch (e) {
-          console.warn(`[helixent] Could not persist allow for ${toolUse.name}:`, e);
+          console.warn(`[harnesscode] Could not persist allow for ${toolUse.name}:`, e);
         }
       }
     },

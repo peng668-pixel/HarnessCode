@@ -20,7 +20,7 @@ async function readJsonFile(path: string): Promise<unknown | undefined> {
   try {
     return await file.json();
   } catch {
-    console.warn(`[helixent] Could not read ${path}; skipping settings layer.`);
+    console.warn(`[harnesscode] Could not read ${path}; skipping settings layer.`);
     return undefined;
   }
 }
@@ -32,7 +32,7 @@ async function loadLayer(path: string): Promise<Settings> {
   }
   const parsed = settingsSchema.safeParse(data);
   if (!parsed.success) {
-    console.warn(`[helixent] Invalid settings at ${path}; ignoring layer.`);
+    console.warn(`[harnesscode] Invalid settings at ${path}; ignoring layer.`);
     return {};
   }
   return parsed.data;

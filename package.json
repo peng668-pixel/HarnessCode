@@ -5,7 +5,7 @@
     "access": "public"
   },
   "registry": "https://registry.npmjs.org",
-  "description": "Helixent is a blue rabbit that writes code. It includes an Agent Loop, a Coding Agent, and a nice CLI.",
+  "description": "Harnesscode is a ReAct coding workbench built on the Helixent agent core.",
   "author": "Henry Lin <henry1943@gmail.com>",
   "license": "MIT",
   "repository": {
@@ -37,16 +37,24 @@
     "hooks:install": "git config core.hooksPath .githooks",
     "build:bin": "rm -rf dist/bin && bun build index.ts --compile --outfile dist/bin/helixent",
     "build:js": "rm -rf dist/js && bun build ./index.ts --outdir ./dist/js --splitting --target bun",
-    "check": "tsc --noEmit && eslint . --ext .ts && bun test",
+    "build:server": "tsc --noEmit && bun build apps/server/index.ts --outdir dist/server --target bun",
+    "build:web": "bun build apps/web/index.html --outdir dist/web",
+    "check": "tsc --noEmit && eslint . --ext .ts,.tsx && bun test",
     "check:types": "tsc --noEmit",
     "dev": "bun run index.ts",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix"
+    "dev:harnesscode": "bun run apps/dev-harnesscode.ts",
+    "dev:server": "bun --hot apps/server/index.ts",
+    "dev:web": "bun --hot --port 5173 apps/web/index.html",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@larksuiteoapi/lark-mcp": "^0.5.1",
+    "@playwright/cli": "^0.1.13",
     "@types/bun": "latest",
     "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
     "eslint": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import-x": "^4.16.1",
@@ -59,15 +67,18 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.87.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "commander": "^14.0.3",
     "gray-matter": "^4.0.3",
     "ink": "^6.8.0",
     "ink-markdown": "^1.0.4",
     "ink-spinner": "^5.0.0",
     "ink-text-input": "^6.0.0",
+    "lucide-react": "^1.17.0",
     "marked-terminal": "^7.3.0",
     "openai": "^6.33.0",
-    "react": "^19.2.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "yaml": "^2.8.3",
     "zod": "^4.3.6"
   }

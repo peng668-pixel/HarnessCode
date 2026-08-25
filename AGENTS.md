@@ -1,6 +1,6 @@
-## Helixent
+## Harnesscode
 
-Helixent is a small library for building **ReAct-style** agent loops on the **Bun** stack.
+Harnesscode is a small library for building **ReAct-style** agent loops on the **Bun** stack.
 
 This project is organized into **four layers**, plus a separate `community` area for third-party integrations, and CLI/TUI and skills support.
 

@@ -209,10 +209,10 @@ export class Agent {
       (c): c is ToolUseContent => c.type === "tool_use",
     );
     if (toolUses.length === 0) {
-      return { type: "progress", subtype: "thinking" };
+      return { type: "progress", subtype: "thinking", message: snapshot };
     }
     const last = toolUses[toolUses.length - 1]!;
-    return { type: "progress", subtype: "tool", name: last.name, input: last.input };
+    return { type: "progress", subtype: "tool", message: snapshot, name: last.name, input: last.input };
   }
 
   private _extractToolUses(message: AssistantMessage): ToolUseContent[] {
@@ -221,6 +221,16 @@ export class Agent {
 
   private async *_act(toolUses: ToolUseContent[]): AsyncGenerator<AgentEvent> {
     const signal = this._abortController?.signal;
+    for (const toolUse of toolUses) {
+      yield {
+        type: "progress",
+        subtype: "tool",
+        message: { role: "assistant", streaming: true, content: [toolUse] },
+        name: toolUse.name,
+        input: toolUse.input,
+      };
+    }
+
     const pending = toolUses.map(async (toolUse, index) => {
       try {
         const tool = this.tools?.find((t) => t.name === toolUse.name);
